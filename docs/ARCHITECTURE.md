@@ -8,6 +8,7 @@ Visitor → Workers static assets → index.html → React Router
                                                ├─ /roadmap            M00–M16
                                                ├─ /about              platform context
                                                ├─ /projects/:slug     project overview
+                                               ├─ /tools/:tool        developer utilities
                                                └─ *                   recovery page
 ```
 
@@ -17,4 +18,10 @@ A direct browser navigation to a client route uses [Workers SPA routing](https:/
 
 `src/main.tsx` contains routing, the shared shell, detail template, roadmap, About and error recovery. `src/Catalogue.tsx` renders filters, cards and shared project metadata. `src/style.css` contains theme variables, component styles and responsive rules. An initial status message covers startup. Rendering errors, missing routes and empty searches have separate recovery actions.
 
-CI builds and checks the static release locally with Wrangler and Playwright. Publishing is manual. There is no Worker script, API, secret binding, database or runtime dependency on a GitHub service. See [decisions](DECISIONS.md), [deployment](DEPLOYMENT.md) and [security](../SECURITY.md).
+## M01 · Developer Toolkit
+
+`src/toolkit/Toolkit.tsx` renders a tool selected by its route. Only the tool name appears in the URL. A keyed panel drops component state when the tool changes. Text is displayed through escaped React children. Copy actions write only on request.
+
+`conversions.ts` handles JSON validation and whitespace, URL components, UTF-8 Base64, random identifiers and date conversions. `match.ts` defines the matcher. Vite bundles `regex.worker.ts` as a separate same-origin file. Each test runs in a fresh browser worker. A one-second timer, edits and navigation terminate it. No user data goes to a Cloudflare Worker.
+
+GitHub Actions builds and checks static files with Wrangler and Playwright. The owner connected Git to the site separately. There is no server script, API, secret binding, database or runtime dependency on GitHub. See [decisions](DECISIONS.md), [deployment](DEPLOYMENT.md) and [security](../SECURITY.md).

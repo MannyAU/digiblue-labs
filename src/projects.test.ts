@@ -47,9 +47,9 @@ describe('catalogue search', () => {
   })
 
   it('combines query, category and status', () => {
-    expect(filterProjects(projects, 'TypeScript', 'Frontend', 'Planned')).toEqual([projects[0]])
-    expect(filterProjects(projects, 'TypeScript', 'Frontend', 'Available')).toEqual([])
-    expect(filterProjects(roadmap, '', '', 'Available')).toEqual([roadmap[0]])
+    expect(filterProjects(projects, 'TypeScript', 'Frontend', 'Available')).toEqual([projects[0]])
+    expect(filterProjects(projects, 'TypeScript', 'Frontend', 'Planned')).toEqual([])
+    expect(filterProjects(roadmap, '', '', 'Available')).toEqual(roadmap.slice(0, 2))
   })
 
   it('treats punctuation literally and supports an empty registry', () => {
