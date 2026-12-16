@@ -1,0 +1,190 @@
+import {
+  Activity, BarChart3, Blocks, Boxes, ChartNoAxesCombined, Cloud, Database,
+  FileSpreadsheet, GitBranch, GitFork, Kanban, ListChecks, Mail, Network,
+  NotebookPen, BookOpen, SquareTerminal, type LucideIcon,
+} from 'lucide-react'
+
+export const categories = [
+  'Frontend', 'Backend', 'Databases', 'Networking', 'Cloud Infrastructure',
+  'Data Analytics', 'DevOps', 'Security', 'Algorithms', 'Mobile and Offline',
+] as const
+
+export const statuses = ['Planned', 'In Development', 'Available', 'Maintenance', 'Archived'] as const
+export type Status = typeof statuses[number]
+export type Category = typeof categories[number]
+type ProjectUrl = `/${string}` | `https://${string}`
+
+export interface Project {
+  id: string
+  name: string
+  slug: string
+  description: string
+  category: Category
+  technologies: string[]
+  learningObjectives: string[]
+  status: Status
+  milestone: number
+  icon: LucideIcon
+  accent: 'blue' | 'cyan' | 'purple' | 'green' | 'orange' | 'pink'
+  version?: string
+  repositoryUrl?: `https://${string}`
+  applicationUrl?: ProjectUrl
+  documentationUrl?: ProjectUrl
+  notes?: {
+    howItWorks: string
+    architecture: string
+    decisions: string
+    limitations: string
+    installation: string
+    security: string
+  }
+}
+
+export const milestoneLabel = (number: number) => 'M' + String(number).padStart(2, '0')
+
+export const foundation: Project = {
+  id: 'platform', slug: 'platform-foundation', name: 'Platform Foundation',
+  milestone: 0, category: 'Frontend', status: 'Available', icon: Blocks, accent: 'blue',
+  description: 'The portfolio you’re browsing connects each project to its roadmap entry and engineering notes.',
+  technologies: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'React Router', 'Cloudflare Workers'],
+  learningObjectives: ['Model a catalogue with TypeScript', 'Make filters shareable through the URL', 'Test responsive navigation'],
+  applicationUrl: '/', documentationUrl: '/about',
+  notes: {
+    howItWorks: 'Search runs in your browser. Each filter updates the address bar so you can bookmark the results.',
+    architecture: 'Vite bundles React and the project registry into static files. React Router handles navigation, including direct links served through the Workers SPA fallback.',
+    decisions: 'Keeping the registry in Git gives every update a reviewable history and lets the site work without a database.',
+    limitations: 'Changing the catalogue requires a rebuild. The application requires JavaScript.',
+    installation: 'From a local copy of digiblue-labs, use Node.js 24 and run npm ci followed by npm run dev.',
+    security: 'Search terms appear in the URL. Avoid entering sensitive information. Only your theme preference is saved in local storage.',
+  },
+}
+
+export const projects: Project[] = [
+  {
+    id: 'developer', slug: 'developer-toolkit', name: 'Developer Toolkit',
+    milestone: 1, category: 'Frontend', status: 'Planned', icon: SquareTerminal, accent: 'blue',
+    description: 'Format JSON, encode text, generate UUIDs and test regular expressions in your browser.',
+    technologies: ['TypeScript', 'Browser APIs'],
+    learningObjectives: ['Validate JSON and report errors', 'Encode URLs and Base64', 'Convert Unix timestamps'],
+  },
+  {
+    id: 'network', slug: 'network-toolkit', name: 'Network Toolkit',
+    milestone: 2, category: 'Networking', status: 'Planned', icon: Network, accent: 'purple',
+    description: 'Calculate IPv4 subnets, inspect IP addresses and look up DNS records.',
+    technologies: ['TypeScript', 'DNS', 'CIDR'],
+    learningObjectives: ['Interpret CIDR prefixes', 'Calculate broadcast addresses and host ranges', 'Query DNS over HTTPS'],
+  },
+  {
+    id: 'csv', slug: 'csv-comparison-tool', name: 'CSV Comparison Tool',
+    milestone: 3, category: 'Data Analytics', status: 'Planned', icon: FileSpreadsheet, accent: 'green',
+    description: 'Find added, removed and modified rows in two CSV files and export the differences.',
+    technologies: ['TypeScript', 'File API', 'CSV'],
+    learningObjectives: ['Parse local files', 'Match rows by a unique key', 'Export structured differences'],
+  },
+  {
+    id: 'rest', slug: 'rest-api-playground', name: 'REST API Playground',
+    milestone: 4, category: 'Backend', status: 'Planned', icon: Boxes, accent: 'orange',
+    description: 'Send requests to a sample products API and inspect response codes and data.',
+    technologies: ['Cloudflare Workers', 'OpenAPI'],
+    learningObjectives: ['Validate REST requests', 'Handle pagination and errors', 'Describe endpoints with OpenAPI'],
+  },
+  {
+    id: 'inventory', slug: 'inventory-manager', name: 'Inventory Manager',
+    milestone: 5, category: 'Databases', status: 'Planned', icon: Database, accent: 'cyan',
+    description: 'Track stock levels, calculate inventory value and review transactions for a fictional business.',
+    technologies: ['Cloudflare D1', 'SQL'],
+    learningObjectives: ['Model inventory transactions', 'Run parameterised queries', 'Isolate visitor data'],
+  },
+  {
+    id: 'storage', slug: 'object-storage-explorer', name: 'Object Storage Explorer',
+    milestone: 6, category: 'Cloud Infrastructure', status: 'Planned', icon: Cloud, accent: 'pink',
+    description: 'Upload sample files, inspect object metadata and track storage use in a temporary session.',
+    technologies: ['Cloudflare R2', 'Workers'],
+    learningObjectives: ['Limit uploads', 'Scope object access to a visitor', 'Expire temporary files'],
+  },
+  {
+    id: 'tasks', slug: 'supabase-task-manager', name: 'Supabase Task Manager',
+    milestone: 7, category: 'Security', status: 'Planned', icon: ListChecks, accent: 'green',
+    description: 'Manage personal tasks with sign-in and database policies that keep each user’s list private.',
+    technologies: ['Supabase', 'PostgreSQL'],
+    learningObjectives: ['Authenticate users', 'Enforce row-level security', 'Manage schema migrations'],
+  },
+  {
+    id: 'board', slug: 'firebase-real-time-board', name: 'Firebase Real-Time Board',
+    milestone: 8, category: 'Databases', status: 'Planned', icon: Kanban, accent: 'orange',
+    description: 'Move cards between Kanban columns and see changes across sessions in real time.',
+    technologies: ['Firebase', 'Firestore'],
+    learningObjectives: ['Subscribe to changes', 'Restrict writes with security rules', 'Synchronise sessions'],
+  },
+  {
+    id: 'email', slug: 'transactional-email-lab', name: 'Transactional Email Lab',
+    milestone: 9, category: 'Backend', status: 'Planned', icon: Mail, accent: 'purple',
+    description: 'Preview welcome, notification and password recovery emails with fictional account data.',
+    technologies: ['Resend', 'TypeScript'],
+    learningObjectives: ['Render templates', 'Verify recipients', 'Limit delivery requests'],
+  },
+  {
+    id: 'knowledge', slug: 'knowledge-base', name: 'Knowledge Base',
+    milestone: 10, category: 'Frontend', status: 'Planned', icon: BookOpen, accent: 'cyan',
+    description: 'Search technical articles by category and read Markdown guides with highlighted code.',
+    technologies: ['Next.js', 'Markdown', 'Vercel'],
+    learningObjectives: ['Generate static pages', 'Render on the server', 'Structure document metadata'],
+  },
+  {
+    id: 'monitor', slug: 'containerised-status-monitor', name: 'Containerised Status Monitor',
+    milestone: 11, category: 'DevOps', status: 'Planned', icon: Activity, accent: 'green',
+    description: 'Review uptime, HTTP responses and latency for a fixed list of permitted services.',
+    technologies: ['Python', 'FastAPI', 'Docker'],
+    learningObjectives: ['Schedule health checks', 'Store response history', 'Run non-root containers'],
+  },
+  {
+    id: 'observability', slug: 'observability-dashboard', name: 'Observability Dashboard',
+    milestone: 12, category: 'DevOps', status: 'Planned', icon: ChartNoAxesCombined, accent: 'blue',
+    description: 'Investigate application health through request latency, error rates and structured logs.',
+    technologies: ['Metrics', 'Structured logs'],
+    learningObjectives: ['Measure latency', 'Relate errors to releases', 'Redact sensitive information'],
+  },
+  {
+    id: 'algorithms', slug: 'algorithm-visualiser', name: 'Algorithm Visualiser',
+    milestone: 13, category: 'Algorithms', status: 'Planned', icon: GitFork, accent: 'purple',
+    description: 'Step through sorting and graph search algorithms at different playback speeds.',
+    technologies: ['TypeScript', 'Data structures'],
+    learningObjectives: ['Compare sorting complexity', 'Explore breadth-first search', 'Trace Dijkstra’s algorithm'],
+  },
+  {
+    id: 'bi', slug: 'business-intelligence-dashboard', name: 'Business Intelligence Dashboard',
+    milestone: 14, category: 'Data Analytics', status: 'Planned', icon: BarChart3, accent: 'pink',
+    description: 'Explore sales, gross margin and customer segments using synthetic wholesale data.',
+    technologies: ['SQL', 'Charts', 'CSV'],
+    learningObjectives: ['Generate reproducible data', 'Aggregate revenue by date', 'Visualise margins'],
+  },
+  {
+    id: 'github', slug: 'github-portfolio-integration', name: 'GitHub Portfolio Integration',
+    milestone: 15, category: 'DevOps', status: 'Planned', icon: GitBranch, accent: 'orange',
+    description: 'Browse public repositories, languages, releases, issues and workflow results.',
+    technologies: ['GitHub API', 'CI/CD'],
+    learningObjectives: ['Cache public metadata', 'Handle rate limits', 'Read continuous integration results'],
+  },
+  {
+    id: 'notes', slug: 'offline-notes-application', name: 'Offline Notes Application',
+    milestone: 16, category: 'Mobile and Offline', status: 'Planned', icon: NotebookPen, accent: 'blue',
+    description: 'Write, search and export notes on your device, even without a network connection.',
+    technologies: ['PWA', 'IndexedDB', 'Service workers'],
+    learningObjectives: ['Persist notes locally', 'Cache application files', 'Support offline access'],
+  },
+]
+
+export const roadmap = [foundation, ...projects]
+
+export function filterProjects(entries: Project[], query: string, category: string, status: string) {
+  const terms = query.toLowerCase().trim().split(/\s+/)
+  return entries.filter(project => {
+    if (category && project.category !== category) return false
+    if (status && project.status !== status) return false
+    const text = [
+      project.name, project.description, project.category, milestoneLabel(project.milestone),
+      ...project.technologies, ...project.learningObjectives,
+    ].join(' ').toLowerCase()
+    return terms.every(term => text.includes(term))
+  })
+}

@@ -1,0 +1,64 @@
+# Publish TheDigiBlue Labs
+
+The local M00 build needs no cloud credentials. The [GitHub repository](https://github.com/MannyAU/digiblue-labs) already exists. Skip the one-time creation commands in section 2 for this checkout. Use Node.js 24, npm, Git and the GitHub CLI in the repository root. Use `npm.cmd` or `npx.cmd` on Windows if necessary.
+
+## 1. Verify the release candidate
+
+Run [the local checks](../README.md#verify-changes) after `npm ci`. Review `npm audit`, `git status --short --ignored` and the complete `dist/` tree. The output should contain the public SPA, header configuration, SVGs, fonts, notices and hashed assets only. Verify no environment data, tokens, private code, personal details, local paths or unintended files will be published. A dry run does not publish anything.
+
+## 2. Publish the repository when ready
+
+1. Sign in with `gh auth login --web`, selecting GitHub.com and HTTPS. Confirm the intended owner using `gh auth status`. Check that this owner has no existing `digiblue-labs` repository and `git remote -v` has no existing origin. If either exists, inspect it first and avoid overwriting it.
+2. On GitHub, open Settings → Emails and enable email privacy. Copy your GitHub-provided no-reply address. Replace both placeholders below with the public alias you want credited and that address. Settings are scoped to this checkout.
+3. Stage and inspect the intended files. The first commit records actual M00 work. If commits already exist, review `git log --all --stat` and the author metadata first. Never publish sensitive history.
+
+```sh
+git config --local user.name "PUBLIC_ALIAS"
+git config --local user.email "GITHUB_NOREPLY_ADDRESS"
+git add .gitattributes .gitignore .nvmrc .github src public e2e docs *.md LICENSE package.json package-lock.json index.html tsconfig.json *.config.ts eslint.config.js wrangler.jsonc
+git diff --cached --check
+git diff --cached --stat
+git diff --cached
+git commit -m "Build M00 portfolio foundation, project catalogue and verification workflow"
+git log -1 --format=fuller
+```
+
+4. Once the review is clean and public release is intended, run the following. The command creates a **public** repository for the authenticated user, adds origin and pushes the current main branch. For an organisation use the approved owner prefix before the repository name.
+
+```sh
+gh repo create digiblue-labs --public --source=. --remote=origin --push
+git push --set-upstream origin main
+gh repo view --web
+```
+
+5. Check Actions → CI → verify on main. Confirm branch and PR checks run before relying on them. Review Settings → Rules → Rulesets and create an active branch ruleset for the default branch. Require a pull request and the successful `verify` check after it first runs. Block forced pushes and deletion. Avoid mandatory independent approvals on a one-person project unless another reviewer exists. Enable private vulnerability reporting and review Dependabot under repository security settings.
+6. Add the verified public repository URL to `foundation.repositoryUrl` in a branch and pull request. Use actual issues and milestones for new work. Tag only approved semantic releases.
+
+Official references include [GitHub authentication](https://cli.github.com/manual/gh_auth_login), [repository creation](https://cli.github.com/manual/gh_repo_create), [branch rulesets](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/creating-rulesets-for-a-repository) and [Dependabot](https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference).
+
+## 3. Deploy the static application to Workers
+
+1. Use a Cloudflare account on Workers Free with access to the intended zone. Confirm that `digiblue-labs` is unused or already belongs to this project in that account. If a Workers subdomain is requested, reserve an available free workers.dev subdomain in Workers & Pages. Decline paid upgrades.
+2. Authenticate locally with Wrangler OAuth and check the selected account. If prompted to choose an account, choose the one holding the zone. Never put credentials in the repository or paste login output into public issues.
+
+```sh
+npx wrangler login
+npx wrangler whoami
+npm run build
+npm run deploy:check
+```
+
+3. Verify `wrangler.jsonc` points at `./dist` and includes `single-page-application`. Run `npm run deploy` to rebuild and upload to Workers. No bindings or additional server are needed. Record the actual deployment identifier and open the actual URL printed by Wrangler if available. Test navigation and refresh a project page.
+4. CI intentionally has no deploy job or Cloudflare secrets. Repeat the verification and manual deployment from a clean approved revision for updates.
+
+See [Wrangler login](https://developers.cloudflare.com/workers/wrangler/commands/general/), [Workers static assets](https://developers.cloudflare.com/workers/static-assets/get-started/) and [SPA routing](https://developers.cloudflare.com/workers/static-assets/routing/single-page-application/).
+
+## 4. Connect labs.thedigiblue.com
+
+1. Confirm `thedigiblue.com` is an active zone under the same Cloudflare account. If it is hosted elsewhere, plan a separate DNS migration first. Inventory web, email, verification and DNSSEC settings and follow [Cloudflare zone setup](https://developers.cloudflare.com/dns/zone-setups/full-setup/setup/). Changing nameservers affects the entire domain. Do not disturb existing services.
+2. Inspect the `labs` hostname for existing DNS records and Worker routes. A conflicting CNAME prevents assignment. Resolve conflicts with the owner first.
+3. In Cloudflare, open **Workers & Pages → digiblue-labs → Settings → Domains & Routes → Add → Custom Domain**. Enter `labs.thedigiblue.com` without a scheme or path and choose **Add Custom Domain**. Cloudflare creates the DNS record and issues the certificate. Leave unrelated records alone. Domain assignment stays in the dashboard.
+4. Wait for activation and a valid certificate. In a fresh browser visit `https://labs.thedigiblue.com/`, `/roadmap`, `/about` and `/projects/developer-toolkit`. Refresh each directly, search and reset the catalogue, switch themes and verify the missing-page state. Check that JS, CSS and fonts load and the document includes the expected CSP, nosniff and referrer policy. A status code alone cannot verify an SPA.
+5. Record the date, deployed revision, URL and evidence in PROJECT_STATUS.md and the report only after the checks pass. For a regression, redeploy the previous verified revision from a clean checkout using its lockfile and repeat smoke tests. On a first launch with no previous release, remove an unintended public mapping in Domains & Routes and review workers.dev access separately.
+
+See [Cloudflare Custom Domains](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/) and [static asset headers](https://developers.cloudflare.com/workers/static-assets/headers/).
