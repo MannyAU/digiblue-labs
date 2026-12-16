@@ -8,6 +8,7 @@
 - Preserved JSON number spelling, added UTF-8 encoding and UTC time conversion, and isolated regex execution in a time-limited Web Worker.
 - Added unit and browser tests for conversion correctness, errors, input privacy, worker recovery and narrow screens.
 - Recorded M00 live verification and the owner’s Git connection.
+- Verified all six M01 tools on the public site after merging pull request #3. The existing Cloudflare Insights console warning persists.
 
 ### M00 — Platform Foundation · 16 December 2026
 
