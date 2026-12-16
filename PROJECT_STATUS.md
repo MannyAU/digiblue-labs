@@ -4,7 +4,7 @@ Updated 16 December 2026. Read [the M01 report](docs/milestones/M01.md) before r
 
 | Area | State |
 | --- | --- |
-| Current milestone | M01 — Developer Toolkit, [issue #2](https://github.com/MannyAU/digiblue-labs/issues/2) |
+| Current milestone | M01 — Developer Toolkit, [issue #2](https://github.com/MannyAU/digiblue-labs/issues/2) and [pull request #3](https://github.com/MannyAU/digiblue-labs/pull/3) |
 | Development | Implemented and locally verified on `feature/m01-developer-toolkit`. Stop after M01. |
 | Completed | M00 foundation, six developer utilities, catalogue and detail links, automated tests and documentation. M02–M16 remain planned. |
 | Local verification | Type checking, lint, 23 unit tests, production build, Wrangler dry run and 26 Chromium browser checks passed |

@@ -7,7 +7,7 @@ M01 inventory as of 16 December 2026. Activation means connected to this project
 | npm registry and Playwright CDN | Local installation and testing | Internet for public packages and Chromium download. No deployed dependency or paid plan | Used locally |
 | GitHub | Public source, issues, milestones, releases and pull requests | Account, CLI authentication, public-safe author identity and repository permissions | [Public repository](https://github.com/MannyAU/digiblue-labs) connected |
 | GitHub Actions and Dependabot | Verification and dependency updates | Use standard Linux runners for the public repository. Private use has separate allowances | M00 CI passed. The [npm update run](https://github.com/MannyAU/digiblue-labs/actions/runs/49713337560) reported a TypeScript peer dependency conflict |
-| Cloudflare hosting | Serve Vite output | Workers static assets configured in Git. Confirm account settings before manual deployment | Site served through Cloudflare. Owner reported Git connection. Production trigger and plan unverified |
+| Cloudflare hosting | Serve Vite output | Workers static assets configured in Git. Branch builds use Wrangler previews. Confirm account settings before manual deployment | Workers Builds connected to GitHub. Plan unverified |
 | Cloudflare DNS and TLS | Serve labs.thedigiblue.com | Existing domain renewal costs are separate | Public HTTPS verified for M00 |
 | Cloudflare Insights | Optional browser analytics | Review analytics settings separately before changing the same-origin policy | Injected script was blocked by CSP on the M00 site |
 | DNS over HTTPS and IP information, M02 | Restricted lookups | Select providers, verify permitted usage, rate limits and privacy | Inactive |
