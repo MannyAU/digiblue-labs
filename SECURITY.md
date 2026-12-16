@@ -13,3 +13,9 @@ Use the repository’s Security tab and **Report a vulnerability** once private 
 - If a credential leaks, revoke or rotate it immediately, assess usage and follow the provider’s incident process. Deleting the latest copy alone leaves Git history exposed.
 
 Revisit authorisation, validation, output encoding, quotas, isolation, retention, CORS and CSP when any application begins accepting visitor data.
+
+## M01 review
+
+Toolkit inputs are kept in component memory. No input goes to a service, query parameter, browser storage or analytics event. The app does not request clipboard read access. Copy writes to the system clipboard on request, which can retain data after the page closes. Use synthetic examples. Base64 and URL encoding are reversible.
+
+React renders results as text. JSON parsing never evaluates code. Regex runs in a same-origin browser worker with input, output and time limits. UUIDs use Web Crypto. The existing static CSP remains in force. No new dependency, cross-origin access, server endpoint, identity or hosted data store was introduced.

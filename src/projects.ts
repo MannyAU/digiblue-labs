@@ -41,6 +41,7 @@ export interface Project {
 }
 
 export const milestoneLabel = (number: number) => 'M' + String(number).padStart(2, '0')
+const source = 'https://github.com/MannyAU/digiblue-labs'
 
 export const foundation: Project = {
   id: 'platform', slug: 'platform-foundation', name: 'Platform Foundation',
@@ -48,7 +49,7 @@ export const foundation: Project = {
   description: 'The portfolio you’re browsing connects each project to its roadmap entry and engineering notes.',
   technologies: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'React Router', 'Cloudflare Workers'],
   learningObjectives: ['Model a catalogue with TypeScript', 'Make filters shareable through the URL', 'Test responsive navigation'],
-  applicationUrl: '/', documentationUrl: '/about',
+  applicationUrl: '/', documentationUrl: '/about', repositoryUrl: source,
   notes: {
     howItWorks: 'Search runs in your browser. Each filter updates the address bar so you can bookmark the results.',
     architecture: 'Vite bundles React and the project registry into static files. React Router handles navigation, including direct links served through the Workers SPA fallback.',
@@ -62,10 +63,23 @@ export const foundation: Project = {
 export const projects: Project[] = [
   {
     id: 'developer', slug: 'developer-toolkit', name: 'Developer Toolkit',
-    milestone: 1, category: 'Frontend', status: 'Planned', icon: SquareTerminal, accent: 'blue',
-    description: 'Format JSON, encode text, generate UUIDs and test regular expressions in your browser.',
+    milestone: 1, category: 'Frontend', status: 'Available', icon: SquareTerminal, accent: 'blue',
+    description: 'Format JSON, encode text, generate UUIDs, test regex and convert timestamps locally.',
     technologies: ['TypeScript', 'Browser APIs'],
-    learningObjectives: ['Validate JSON and report errors', 'Encode URLs and Base64', 'Convert Unix timestamps'],
+    applicationUrl: '/tools/json', repositoryUrl: source, documentationUrl: '/projects/developer-toolkit',
+    learningObjectives: [
+      'Validate JSON and preserve numeric precision', 'Encode URL components and UTF-8 Base64',
+      'Generate version 4 UUIDs with Web Crypto', 'Test regular expressions in a Web Worker',
+      'Convert Unix timestamps to UTC and local time',
+    ],
+    notes: {
+      howItWorks: 'Choose a tool, replace the example or enter your own text, then run the action. Copy the result before switching tools. For timestamps, choose seconds or milliseconds and enter a whole number, or start with a UTC date.',
+      architecture: 'React renders six browser tools. TypeScript functions handle validation and conversion. A dedicated Web Worker runs each regular expression away from the interface.',
+      decisions: 'JSON formatting changes whitespace only, so large numbers keep their original digits. Encoding uses UTF-8. Regex runs stop after one second to keep the page responsive.',
+      limitations: 'Text tools accept up to 65,536 input characters before encoding. JSON supports 64 levels. Regex shows the first 100 matches. UUID and clipboard APIs need HTTPS or localhost. URL encoding handles one component at a time.',
+      installation: 'With Node.js 24, run npm ci and npm run dev in digiblue-labs. Open /tools/json on the local site. No API key or database is needed.',
+      security: 'Tool values stay in page memory. Copying writes to your device clipboard. Use sample data and keep secrets out of shared devices. Base64 is reversible and provides no encryption.',
+    },
   },
   {
     id: 'network', slug: 'network-toolkit', name: 'Network Toolkit',

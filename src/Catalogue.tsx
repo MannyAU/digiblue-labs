@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { Link, useSearchParams } from 'react-router'
+import { Link, useLocation, useSearchParams } from 'react-router'
 import {
   ChevronDown, ChevronRight, CircleCheck, CircleDashed, Clock3, FolderOpen,
   Layers, LayoutGrid, List, Search, SearchX, X, type LucideIcon,
@@ -20,6 +20,7 @@ export function Stack({ project }: { project: Project }) {
 }
 
 export function ProjectLinks({ project }: { project: Project }) {
+  const { pathname } = useLocation()
   const { status, applicationUrl, repositoryUrl, documentationUrl } = project
   const launch = status === 'Available' && applicationUrl
   if (!launch && !repositoryUrl && !documentationUrl) return null
@@ -27,7 +28,7 @@ export function ProjectLinks({ project }: { project: Project }) {
     <div className="actions flex flex-wrap gap-4">
       {launch && <Link to={launch}>Launch application</Link>}
       {repositoryUrl && <a href={repositoryUrl}>GitHub</a>}
-      {documentationUrl && <Link to={documentationUrl}>Documentation</Link>}
+      {documentationUrl && documentationUrl !== pathname && <Link to={documentationUrl}>Documentation</Link>}
     </div>
   )
 }

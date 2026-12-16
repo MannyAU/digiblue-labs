@@ -4,6 +4,12 @@ The local M00 build needs no cloud credentials. The [GitHub repository](https://
 
 ## 1. Verify the release candidate
 
+**Current hosting** — The owner connected Git to [labs.thedigiblue.com](https://labs.thedigiblue.com/). The M00 site was verified over HTTPS on 16 December 2026. The GitHub CI workflow only tests code. Cloudflare Workers Builds handles deployment separately. Check both pull request results before merging. Avoid duplicate manual uploads or reassigning the existing domain. Sections 2–4 retain the original setup and manual fallback.
+
+Cloudflare built the M01 branch with `npm run build` and ran `npx wrangler preview`. Keep `"previews": {}` in `wrangler.jsonc`. [Cloudflare preview configuration](https://developers.cloudflare.com/workers/previews/configuration/) requires this block even when the preview uses only top-level assets. A production dry run alone cannot verify the preview command. Revisit isolated bindings before introducing hosted data in future milestones.
+
+For M01, review the pull request and its CI, then check the host’s build for the approved commit after merge. Smoke-test the catalogue launch and direct refresh of each [tool route](../README.md#m01--developer-toolkit). Check invalid JSON, Unicode round-trips, UUID count, regex results and the Unix epoch. Confirm the regex worker asset loads from the same origin. Record the exact revision and actual results in the milestone report and PROJECT_STATUS.md.
+
 Run [the local checks](../README.md#verify-changes) after `npm ci`. Review `npm audit`, `git status --short --ignored` and the complete `dist/` tree. The output should contain the public SPA, header configuration, SVGs, fonts, notices and hashed assets only. Verify no environment data, tokens, private code, personal details, local paths or unintended files will be published. A dry run does not publish anything.
 
 ## 2. Publish the repository when ready
@@ -49,7 +55,7 @@ npm run deploy:check
 ```
 
 3. Verify `wrangler.jsonc` points at `./dist` and includes `single-page-application`. Run `npm run deploy` to rebuild and upload to Workers. No bindings or additional server are needed. Record the actual deployment identifier and open the actual URL printed by Wrangler if available. Test navigation and refresh a project page.
-4. CI intentionally has no deploy job or Cloudflare secrets. Repeat the verification and manual deployment from a clean approved revision for updates.
+4. CI intentionally has no deploy job or Cloudflare secrets. Use the manual fallback only when the connected hosting workflow is not deploying the approved revision.
 
 See [Wrangler login](https://developers.cloudflare.com/workers/wrangler/commands/general/), [Workers static assets](https://developers.cloudflare.com/workers/static-assets/get-started/) and [SPA routing](https://developers.cloudflare.com/workers/static-assets/routing/single-page-application/).
 

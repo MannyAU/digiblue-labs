@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### M01 — Developer Toolkit · 16 December 2026
+
+- Added six browser tools with native routes, input validation, examples and copy controls. Published the source link in the registry for M00 and M01.
+- Preserved JSON number spelling, added UTF-8 encoding and UTC time conversion, and isolated regex execution in a time-limited Web Worker.
+- Added unit and browser tests for conversion correctness, errors, input privacy, worker recovery and narrow screens.
+- Recorded M00 live verification and the owner’s Git connection.
+
 ### M00 — Platform Foundation · 16 December 2026
 
 - Added the responsive portfolio shell, local artwork and fonts, light and dark themes, keyboard navigation and recovery pages.
@@ -10,4 +17,4 @@
 - Documented development rules, roadmap, architecture, service requirements, security, publication and domain setup.
 - Fixed rapid search input loss found in browser testing and verified a clean production build using Wrangler directly.
 
-No public release or deployment has been made.
+Verified the deployed M00 site on 16 December 2026. No version has been tagged.

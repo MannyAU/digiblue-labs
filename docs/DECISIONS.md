@@ -1,6 +1,6 @@
 # Architecture decisions
 
-All entries below were accepted for M00 on 16 December 2026.
+Decisions 001–005 record M00. Decisions 006–008 record the deployment follow-up and M01 on 16 December 2026.
 
 ## 001 · Keep the shell static
 
@@ -21,3 +21,15 @@ No external data source or state library is required. React Router handles bookm
 ## 005 · Toolchain and release safety
 
 Node 24 is the tested runtime. TypeScript 6.0 is the latest compatible stable line within the installed typescript-eslint peer range. The lockfile makes CI reproducible. GitHub Actions checks changes with read-only permissions. Deployments require a separate manual decision. No version or repository link is advertised before a real release or publication.
+
+## 006 · Separate CI from hosting
+
+The owner connected Git to the public site after M00. Treat merges as potentially live changes. The GitHub verification workflow has no deploy step. Verify production content independently and check the host’s branch settings before a manual upload.
+
+## 007 · Browser-local toolkit
+
+Use native routes and browser APIs in the main repository. Only the tool selection survives navigation. No extra library, account, storage or server is needed. Validate JSON with the engine and reformat its original tokens so numeric strings, large integers and repeated keys keep their spelling and order. Use UTC for date input to avoid local daylight-saving ambiguity.
+
+## 008 · Bound regular expression work
+
+JavaScript regular expressions can monopolise a thread. Run each test in a dedicated Web Worker, cap input and result counts and terminate after one second. The budget includes startup. Slow devices may time out on valid patterns. Keep the existing same-origin CSP.

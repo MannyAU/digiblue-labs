@@ -2,7 +2,22 @@
 
 **Explore. Build. Understand.**
 
-A technology portfolio built with React, TypeScript, Vite, Tailwind CSS and React Router. The catalogue has 16 planned applications. The [roadmap](ROADMAP.md) includes the foundation itself. See [project status](PROJECT_STATUS.md) for verified results and publishing status.
+A technology portfolio built with React, TypeScript, Vite, Tailwind CSS and React Router. Visit [TheDigiBlue Labs](https://labs.thedigiblue.com/) or check [project status](PROJECT_STATUS.md) for the difference between the current branch and the verified deployment.
+
+## M01 · Developer Toolkit
+
+Open the Developer Toolkit from the catalogue or visit `/tools/json` on the running app. Each tool runs in your browser. Copy any result you need before switching tools. The app discards the current inputs on navigation.
+
+| Route | How to use it |
+| --- | --- |
+| `/tools/json` | Paste JSON and select Format JSON or Minify. Both actions validate syntax. Select two or four spaces for indentation. |
+| `/tools/base64` | Encode UTF-8 text, then switch to decode to reverse it. Standard Base64 only. |
+| `/tools/uuid` | Choose a quantity between 1 and 100 to generate random version 4 identifiers. |
+| `/tools/url` | Encode or decode one URL component. A literal plus sign stays a plus sign when decoding. |
+| `/tools/regex` | Enter a JavaScript pattern without slashes, set flags and test against sample text. Match offsets start at zero. |
+| `/tools/timestamp` | Enter a whole Unix value in seconds or milliseconds, use the current time, or convert a UTC date back to Unix time. |
+
+See the [toolkit report](docs/milestones/M01.md) for limits and verification, and the [roadmap](ROADMAP.md) for the remaining 15 applications.
 
 ## Run locally
 
@@ -26,7 +41,7 @@ npx playwright install chromium --only-shell
 npm run test:e2e
 ```
 
-The build runs `npm run typecheck` first. Playwright starts a local Wrangler server for the built files on port 4173. Keep that port free. On Linux use `npx playwright install --with-deps chromium`. For manual production checks, run `npm run preview` after building. Only `npm run deploy` publishes.
+The build runs `npm run typecheck` first. Playwright starts a local Wrangler server for the built files on port 4173. Keep that port free. On Linux use `npx playwright install --with-deps chromium`. For manual production checks, run `npm run preview` after building. The owner has connected Git to the site. Check the production branch settings before merging or deploying manually.
 
 ## Project guide
 
