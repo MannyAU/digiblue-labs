@@ -83,10 +83,22 @@ export const projects: Project[] = [
   },
   {
     id: 'network', slug: 'network-toolkit', name: 'Network Toolkit',
-    milestone: 2, category: 'Networking', status: 'Planned', icon: Network, accent: 'purple',
+    milestone: 2, category: 'Networking', status: 'Available', icon: Network, accent: 'purple',
     description: 'Calculate IPv4 subnets, inspect IP addresses and look up DNS records.',
     technologies: ['TypeScript', 'DNS', 'CIDR'],
-    learningObjectives: ['Interpret CIDR prefixes', 'Calculate broadcast addresses and host ranges', 'Query DNS over HTTPS'],
+    applicationUrl: '/network/subnet', repositoryUrl: source, documentationUrl: '/projects/network-toolkit',
+    learningObjectives: [
+      'Read a CIDR prefix as a count of fixed network bits', 'Calculate network and broadcast addresses and usable host ranges',
+      'Query DNS over HTTPS and interpret record lifetimes', 'Relate a public IPv4 prefix to its originating autonomous system',
+    ],
+    notes: {
+      howItWorks: 'Move the prefix slider to divide the 32 address bits between the network and its hosts. A /26 leaves six host bits, so each subnet contains 64 addresses. Setting those bits to zero gives the network address. Setting them all to one gives the broadcast address for ordinary multi-access subnets.',
+      architecture: 'TypeScript calculates subnets locally. Separate forms query Google Public DNS for public records and RIPEstat for the prefix and autonomous system numbers (ASNs) seen in public routing data.',
+      decisions: 'A /31 point-to-point link uses both endpoints. A /32 identifies one address. Neither needs a directed broadcast. A contiguous dotted mask and the equivalent prefix produce the same results.',
+      limitations: 'The calculator and IP lookup support IPv4. DNS accepts ASCII domain names and returns one record type per query. Answers vary with cache lifetime and routing visibility. The announcing network cannot identify a person or pinpoint their location.',
+      installation: 'With Node.js 24, run npm ci and npm run dev in digiblue-labs. Open /network/subnet. Public lookups require internet access and no API key.',
+      security: 'The app keeps input out of page URLs and storage. Submitting a public lookup shares the query and your IP address with the named provider. Use public examples only. Private and special-use IP addresses are classified locally.',
+    },
   },
   {
     id: 'csv', slug: 'csv-comparison-tool', name: 'CSV Comparison Tool',

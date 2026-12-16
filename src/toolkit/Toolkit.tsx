@@ -1,13 +1,13 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { Link, NavLink, useParams } from 'react-router'
+import { useEffect, useRef, useState } from 'react'
+import { useParams } from 'react-router'
 import {
-  ArrowLeftRight, BookOpen, Braces, Check, ChevronLeft, CircleAlert, CircleCheck,
-  Clock3, Copy, FileCode2, Fingerprint, Link2, LockKeyhole, Play, Regex,
-  RotateCcw, SquareTerminal, Trash2,
+  ArrowLeftRight, Braces,
+  Clock3, FileCode2, Fingerprint, Link2, Play, Regex,
+  RotateCcw, Trash2,
 } from 'lucide-react'
 import { convertText, formatJson, generateIds, parseTimestamp, parseUtc, type Codec, type Unit } from './conversions'
 import type { testPattern } from './match'
-import './toolkit.css'
+import { CopyButton, Feedback, ToolkitLayout } from './ToolkitLayout'
 
 const tools = [
   { id: 'json', name: 'JSON formatter', icon: Braces, hint: 'Validate, indent or minify JSON without changing the values.' },
@@ -20,66 +20,14 @@ const tools = [
 
 export function Toolkit() {
   const { tool } = useParams()
-  const current = tools.find(item => item.id === tool)
   return (
-    <section className="wrap toolkit">
-      <Link to="/" className="back"><ChevronLeft size={17} />Back to projects</Link>
-      <div className="tool-title">
-        <span className="project-icon" data-accent="blue"><SquareTerminal size={27} /></span>
-        <h1>Developer Toolkit</h1>
-        <Link to="/projects/developer-toolkit"><BookOpen size={17} />Project notes</Link>
-      </div>
-      <div className="tool-layout">
-        <aside>
-          <div className="tool-menu" role="navigation" aria-label="Developer tools">
-            {tools.map(({ id, name, icon: Icon }) => (
-              <NavLink key={id} to={'/tools/' + id}><Icon size={19} />{name}</NavLink>
-            ))}
-          </div>
-          <p className="privacy"><LockKeyhole size={16} />Runs in your browser</p>
-        </aside>
-        {current ? (
-          <section key={tool} className="workbench panel" aria-labelledby="tool-heading">
-            <h2 id="tool-heading">{current.name}</h2>
-            <p className="tool-hint">{current.hint}</p>
-            {tool === 'json' && <TextTool kind="json" />}
-            {(tool === 'base64' || tool === 'url') && <TextTool kind={tool} />}
-            {tool === 'uuid' && <UuidTool />}
-            {tool === 'regex' && <RegexTool />}
-            {tool === 'timestamp' && <TimestampTool />}
-          </section>
-        ) : (
-          <section className="empty panel"><h2>Tool not found</h2><Link className="button" to="/tools/json">Open JSON formatter</Link></section>
-        )}
-      </div>
-    </section>
-  )
-}
-
-function Feedback({ error, children }: { error: string; children?: ReactNode }) {
-  if (error) return <p className="feedback error" role="alert"><CircleAlert size={17} />{error}</p>
-  return <p className="feedback" role="status">{children && <CircleCheck size={17} />}{children}</p>
-}
-
-function CopyButton({ value }: { value: string }) {
-  const [label, setLabel] = useState('Copy')
-  useEffect(() => {
-    if (label === 'Copy') return
-    const timeout = window.setTimeout(() => setLabel('Copy'), 2500)
-    return () => clearTimeout(timeout)
-  }, [label])
-  async function copy() {
-    try {
-      await navigator.clipboard.writeText(value)
-      setLabel('Copied')
-    } catch {
-      setLabel('Select and copy manually')
-    }
-  }
-  return (
-    <button disabled={!value} onClick={copy} aria-live="polite">
-      {label === 'Copied' ? <Check size={15} /> : <Copy size={15} />}{label}
-    </button>
+    <ToolkitLayout projectId="developer" base="/tools/" tools={tools} local>
+      {tool === 'json' && <TextTool kind="json" />}
+      {(tool === 'base64' || tool === 'url') && <TextTool kind={tool} />}
+      {tool === 'uuid' && <UuidTool />}
+      {tool === 'regex' && <RegexTool />}
+      {tool === 'timestamp' && <TimestampTool />}
+    </ToolkitLayout>
   )
 }
 

@@ -1,0 +1,56 @@
+.net-controls label:has(input) { flex: 1 1 200px; }
+.bit-map { margin: 24px 0; }
+.bit-key, .octets, .octets > div { display: flex; }
+.bit-key { justify-content: space-between; font-size: .87rem; font-weight: 580; }
+.bit-key span:first-child, .octets span { color: var(--blue); }
+.bit-key span:last-child, .octets .host-bit { color: var(--green); }
+.bit-map input { display: block; width: 100%; height: 28px; accent-color: var(--blue); cursor: pointer; margin: 4px 0 8px; }
+.octets { gap: 12px; }
+.octets > div { flex: 1; gap: 2px; }
+.octets span {
+  flex: 1;
+  font: 500 .9rem/2.1 Plex, monospace;
+  background: color-mix(in srgb, currentColor 12%, transparent);
+  text-align: center;
+  border-radius: 4px;
+}
+.subnet-results .editor-bar { flex-wrap: wrap; gap: 8px 14px; padding-block: 6px; }
+.subnet-results dl { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); }
+.subnet-results dl div {
+  background: var(--panel);
+  padding: 12px 16px;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 3px 10px;
+}
+.subnet-results dt { color: var(--copy); font-size: .875rem; }
+.subnet-results dd, .subnet-results code { font: 500 .93rem/1.5 Plex, monospace; }
+.subnet-results + p, #lookup-privacy, .lookup-results p { font-size: .875rem; margin-top: 14px; }
+#lookup-privacy a { color: var(--primary); text-decoration: underline; }
+.lookup-results:not(:empty) { border-top: 1px solid var(--border); margin-top: 24px; padding-top: 20px; }
+.lookup-results h3 { font-weight: 600; overflow-wrap: anywhere; }
+@media (max-width: 1120px) {
+  .subnet-results dl div { flex-direction: column; }
+}
+@media (max-width: 700px) {
+  .net-controls label:has(input) { flex-basis: 100%; }
+  .net-controls label:nth-child(2):has(input) { flex-basis: 58%; }
+  .octets { gap: 6px; }
+  .octets > div { gap: 1px; }
+  .octets span { font-size: .78rem; }
+  .subnet-results dl div { padding: 10px; }
+  .subnet-results dd, .subnet-results code { font-size: .85rem; }
+  .subnet-results .editor-bar span { flex-basis: 100%; }
+  .subnet-results code { margin-right: auto; }
+}
+@media (max-width: 510px) {
+  .octets { display: grid; grid-template-columns: repeat(2, 1fr); }
+  .octets > div { gap: 2px; }
+  .subnet-results dt { font-size: .8rem; }
+}
+@media (max-width: 370px) {
+  .subnet-results dl { grid-template-columns: 1fr; }
+  .subnet-results dl div { flex-direction: row; }
+}

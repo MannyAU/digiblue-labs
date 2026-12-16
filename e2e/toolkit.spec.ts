@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test'
 
 test('launches from the catalogue, formats JSON and recovers from errors', async ({ page }) => {
   await page.goto('/')
-  await page.getByRole('link', { name: 'Launch application' }).click()
+  await page.getByRole('article').filter({ hasText: 'Developer Toolkit' }).getByRole('link', { name: 'Launch application' }).click()
   await expect(page).toHaveURL('/tools/json')
   const input = page.getByLabel('Input', { exact: true })
   const output = page.locator('pre')

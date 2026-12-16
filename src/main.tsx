@@ -5,6 +5,7 @@ import { ChevronLeft, ChevronRight, CircleAlert, Info, LayoutGrid, Map, Moon, Su
 import { Badge, Catalogue, ProjectLinks, Stack } from './Catalogue'
 import { foundation, milestoneLabel, roadmap } from './projects'
 import './style.css'
+import { NetworkToolkit } from './network/NetworkToolkit'
 import { Toolkit } from './toolkit/Toolkit'
 
 function Header() {
@@ -161,6 +162,7 @@ function App() {
             <Route path="/about" element={<About />} />
             <Route path="/projects/:slug" element={<ProjectPage />} />
             <Route path="/tools/:tool" element={<Toolkit />} />
+            <Route path="/network/:tool" element={<NetworkToolkit />} />
             <Route path="*" element={<Missing />} />
           </Routes>
         </ErrorBoundary>
