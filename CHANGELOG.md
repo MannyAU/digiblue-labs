@@ -2,12 +2,20 @@
 
 ## Unreleased
 
+### M02 — Network Toolkit · 16 December 2026
+
+- Added a local IPv4 calculator with mask conversion, a 32-bit diagram, usable ranges and explicit /31 and /32 handling.
+- Added single DNS-over-HTTPS and IP routing lookups with provider disclosure, local special-use classification and cancellation on edits.
+- Shared navigation and copy controls between toolkits. Updated the catalogue, documentation, browser checks and unit tests.
+- Allowed connections to two specific provider paths in the static CSP. Existing script restrictions remain in place.
+
 ### M01 — Developer Toolkit · 16 December 2026
 
 - Added six browser tools with native routes, input validation, examples and copy controls. Published the source link in the registry for M00 and M01.
 - Preserved JSON number spelling, added UTF-8 encoding and UTC time conversion, and isolated regex execution in a time-limited Web Worker.
 - Added unit and browser tests for conversion correctness, errors, input privacy, worker recovery and narrow screens.
 - Recorded M00 live verification and the owner’s Git connection.
+- Verified all six M01 tools on the public site after merging pull request #3. The existing Cloudflare Insights console warning persists.
 
 ### M00 — Platform Foundation · 16 December 2026
 

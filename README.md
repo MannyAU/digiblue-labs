@@ -17,7 +17,17 @@ Open the Developer Toolkit from the catalogue or visit `/tools/json` on the runn
 | `/tools/regex` | Enter a JavaScript pattern without slashes, set flags and test against sample text. Match offsets start at zero. |
 | `/tools/timestamp` | Enter a whole Unix value in seconds or milliseconds, use the current time, or convert a UTC date back to Unix time. |
 
-See the [toolkit report](docs/milestones/M01.md) for limits and verification, and the [roadmap](ROADMAP.md) for the remaining 15 applications.
+See the [M01 report](docs/milestones/M01.md) for limits and verification.
+
+## M02 · Network Toolkit
+
+| Route | How to use it |
+| --- | --- |
+| `/network/subnet` | Paste `192.168.1.42/26` or supply a dotted mask like `255.255.255.192`. Move the slider with the arrow keys. The diagram shows each of the four octets and the table updates immediately. |
+| `/network/dns` | Enter `example.com`, choose A, AAAA, CNAME, MX, NS or TXT and select **Look up** to query Google Public DNS over HTTPS. |
+| `/network/ip` | Try `192.0.2.1` for local classification or `1.1.1.1` to ask RIPEstat for an announced prefix and network identifiers. |
+
+Subnet maths stays in your browser. External lookups share the submitted query and your IP address with the named provider. Only enter public examples. See the [M02 report](docs/milestones/M02.md) for networking concepts, the [service inventory](docs/SERVICES.md) for provider terms and the [roadmap](ROADMAP.md) for the remaining 14 applications.
 
 ## Run locally
 

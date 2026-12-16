@@ -9,6 +9,7 @@ Visitor → Workers static assets → index.html → React Router
                                                ├─ /about              platform context
                                                ├─ /projects/:slug     project overview
                                                ├─ /tools/:tool        developer utilities
+                                               ├─ /network/:tool      network utilities
                                                └─ *                   recovery page
 ```
 
@@ -24,4 +25,10 @@ A direct browser navigation to a client route uses [Workers SPA routing](https:/
 
 `conversions.ts` handles JSON validation and whitespace, URL components, UTF-8 Base64, random identifiers and date conversions. `match.ts` defines the matcher. Vite bundles `regex.worker.ts` as a separate same-origin file. Each test runs in a fresh browser worker. A one-second timer, edits and navigation terminate it. No user data goes to a Cloudflare Worker.
 
-GitHub Actions builds and checks static files with Wrangler and Playwright. The owner connected Git to the site separately. There is no server script, API, secret binding, database or runtime dependency on GitHub. See [decisions](DECISIONS.md), [deployment](DEPLOYMENT.md) and [security](../SECURITY.md).
+GitHub Actions builds and checks static files with Wrangler and Playwright. The owner connected Git to the site separately. There is no Labs server script, hosted API, secret binding, database or runtime dependency on GitHub. See [decisions](DECISIONS.md), [deployment](DEPLOYMENT.md) and [security](../SECURITY.md).
+
+## M02 · Network Toolkit
+
+`src/toolkit/ToolkitLayout.tsx` shares the project header, route navigation, keyed workbench and copy controls between M01 and M02. `src/network/NetworkToolkit.tsx` owns the subnet and lookup forms. It renders results from `ipv4.ts` immediately. The input never becomes a catalogue query or a route parameter.
+
+Only submitting a lookup calls `lookups.ts`. The DNS form validates a name and record type. The IP form checks a local range table before considering a request. For public queries the browser fetches JSON directly from the appropriate [provider](SERVICES.md). A new edit or route change aborts the current operation and discards late replies. The calculator, catalogue and M01 work independently of either provider.

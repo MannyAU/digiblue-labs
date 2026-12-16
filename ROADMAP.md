@@ -41,7 +41,7 @@ The landing page should work even when no external services or database connecti
 
 **Main repository** — `digiblue-labs`
 
-Implemented on the M01 feature branch. See the [toolkit report](docs/milestones/M01.md) and [deployment status](PROJECT_STATUS.md).
+The [live toolkit](https://labs.thedigiblue.com/tools/json) was verified on 16 December 2026. See the [toolkit report](docs/milestones/M01.md) and [deployment status](PROJECT_STATUS.md).
 
 Primary technology — TypeScript and client-side browser APIs.
 
@@ -61,6 +61,8 @@ Demonstrate input validation, error handling and unit testing.
 ## M02 — Network Toolkit
 
 **Main repository** — `digiblue-labs`
+
+Implemented on the M02 branch. See the [Network Toolkit report](docs/milestones/M02.md) and [deployment status](PROJECT_STATUS.md).
 
 Primary technology — TypeScript, networking fundamentals and DNS.
 
