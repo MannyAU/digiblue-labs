@@ -19,3 +19,10 @@ Revisit authorisation, validation, output encoding, quotas, isolation, retention
 Toolkit inputs are kept in component memory. No input goes to a service, query parameter, browser storage or analytics event. The app does not request clipboard read access. Copy writes to the system clipboard on request, which can retain data after the page closes. Use synthetic examples. Base64 and URL encoding are reversible.
 
 React renders results as text. JSON parsing never evaluates code. Regex runs in a same-origin browser worker with input, output and time limits. UUIDs use Web Crypto. The existing static CSP remains in force. No new dependency, cross-origin access, server endpoint, identity or hosted data store was introduced.
+
+## M02 review
+
+- Subnet inputs and special-use IPv4 checks stay in browser memory. The app does not save lookup history. Clipboard copies can outlive the session. Use public samples only. Internal names under public suffixes cannot always be recognised locally.
+- No Labs server, authentication, authorisation layer, credentials, shared dataset or new dependency. Only a submitted public lookup goes to the named [provider](docs/SERVICES.md), who sees the source IP and question and can retain logs. No batch, automatic retry, scanner, arbitrary URL, proxy or client IP detection.
+- Parse decimal IPv4, consecutive masks, ASCII DNS names and an allowlist of six record types. Encode values as query parameters on fixed HTTPS paths. Omit credentials and referrer, disallow redirects and request no browser cache. CSP `connect-src` includes self and only those two external paths across the SPA. Provider CORS controls access. External script restrictions remain unchanged.
+- Abort after eight seconds, on edits and on navigation. Disable duplicate submission during a lookup. Report HTTP 429 and provider failures. Multiple tabs may share a provider quota. Client checks cannot enforce a provider-wide limit. Validate returned fields and render them as escaped text. Keep automated replies synthetic and test the live services separately.

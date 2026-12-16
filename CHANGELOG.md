@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### M02 — Network Toolkit · 16 December 2026
+
+- Added a local IPv4 calculator with mask conversion, a 32-bit diagram, usable ranges and explicit /31 and /32 handling.
+- Added single DNS-over-HTTPS and IP routing lookups with provider disclosure, local special-use classification and cancellation on edits.
+- Shared navigation and copy controls between toolkits. Updated the catalogue, documentation, browser checks and unit tests.
+- Allowed connections to two specific provider paths in the static CSP. Existing script restrictions remain in place.
+
 ### M01 — Developer Toolkit · 16 December 2026
 
 - Added six browser tools with native routes, input validation, examples and copy controls. Published the source link in the registry for M00 and M01.

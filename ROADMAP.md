@@ -62,6 +62,8 @@ Demonstrate input validation, error handling and unit testing.
 
 **Main repository** — `digiblue-labs`
 
+Implemented on the M02 branch. See the [Network Toolkit report](docs/milestones/M02.md) and [deployment status](PROJECT_STATUS.md).
+
 Primary technology — TypeScript, networking fundamentals and DNS.
 
 Scope

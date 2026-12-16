@@ -1,6 +1,6 @@
 # Architecture decisions
 
-Decisions 001–005 record M00. Decisions 006–008 record the deployment follow-up and M01 on 16 December 2026.
+Decisions 001–005 record M00. Decisions 006–008 record the deployment follow-up and M01 on 16 December 2026. Decisions 009–010 cover M02.
 
 ## 001 · Keep the shell static
 
@@ -33,3 +33,11 @@ Use native routes and browser APIs in the main repository. Only the tool selecti
 ## 008 · Bound regular expression work
 
 JavaScript regular expressions can monopolise a thread. Run each test in a dedicated Web Worker, cap input and result counts and terminate after one second. The budget includes startup. Slow devices may time out on valid patterns. Keep the existing same-origin CSP.
+
+## 009 · Use one model for IPv4, CIDR and netmasks
+
+JavaScript numbers represent every IPv4 integer exactly. Use powers of two and integer division to avoid signed bitwise conversions. A dotted mask is valid if the size of its host space is a power of two. Use a single model for the slider, binary address and results. Show point-to-point /31 and single-address /32 semantics explicitly.
+
+## 010 · Keep lookups explicit and direct
+
+Visitors can submit a single public name to Google Public DNS or one public IPv4 address to RIPEstat. Both provide JSON over HTTPS with browser CORS support. Use the [documented endpoints](SERVICES.md) and restrict CSP connections to their paths and the current origin. This exposes the visitor’s IP and question to the selected provider. The app explains this before submission. Avoid a forwarding service, credentials, scheduled checks and shared result caches. Report public routing data as observed, without inferring location.

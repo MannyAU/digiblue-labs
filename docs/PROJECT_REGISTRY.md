@@ -2,7 +2,7 @@
 
 Edit [src/projects.ts](../src/projects.ts). `foundation` describes M00. `projects` holds the applications in milestone order. `roadmap` combines both lists. The UI uses these same objects throughout.
 
-M01 is the first native application. Its card launches `/tools/json` and links to the public main repository and `/projects/developer-toolkit` notes. The detail page omits a redundant self-link. Available describes the running build. Use [project status](../PROJECT_STATUS.md) to check what has reached the public site.
+M01 is the first native application. Its card launches `/tools/json` and links to the public main repository and `/projects/developer-toolkit` notes. The M02 Networking card launches `/network/subnet` and links to `/projects/network-toolkit` and the same repository. Both toolkits read their title, icon, colour and project slug from the registry. The detail page omits a redundant self-link. Available describes the running build. Use [project status](../PROJECT_STATUS.md) to check what has reached the public site.
 
 | Field | Meaning |
 | --- | --- |
