@@ -83,6 +83,8 @@ Do not provide unrestricted network scanning, arbitrary server-side request forw
 
 **Main repository** — `digiblue-labs`
 
+Implemented in the main application at `/csv`. See the [CSV Comparison Tool report](docs/milestones/M03.md) and [deployment status](PROJECT_STATUS.md).
+
 Primary technology — TypeScript, file processing and structured data transformation.
 
 Scope

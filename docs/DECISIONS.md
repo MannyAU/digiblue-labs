@@ -1,6 +1,6 @@
 # Architecture decisions
 
-Decisions 001–005 record M00. Decisions 006–008 record the deployment follow-up and M01 on 16 December 2026. Decisions 009–010 cover M02.
+Decisions 001–005 record M00. Decisions 006–008 record the deployment follow-up and M01 on 16 December 2026. Decisions 009–010 cover M02 and 011–012 cover M03.
 
 ## 001 · Keep the shell static
 
@@ -41,3 +41,11 @@ JavaScript numbers represent every IPv4 integer exactly. Use powers of two and i
 ## 010 · Keep lookups explicit and direct
 
 Visitors can submit a single public name to Google Public DNS or one public IPv4 address to RIPEstat. Both provide JSON over HTTPS with browser CORS support. Use the [documented endpoints](SERVICES.md) and restrict CSP connections to their paths and the current origin. This exposes the visitor’s IP and question to the selected provider. The app explains this before submission. Avoid a forwarding service, credentials, scheduled checks and shared result caches. Report public routing data as observed, without inferring location.
+
+## 011 · Match text by a declared key
+
+Infer neither types nor row identity. Preserve zeros, punctuation, case and whitespace in data. Ignore blank lines and trim header names. Reordered columns are aligned by name. Different schemas and duplicate or missing keys could make a comparison misleading, so require the visitor to resolve them first. Use browser memory with explicit input limits and a bounded result page.
+
+## 012 · Export one record per affected identifier
+
+The UI focuses on edited fields. For the CSV, retain original and updated values for every non-key column so related fields remain together. Include every affected row even when filtering. Quote every cell and prefix possible formulas with an apostrophe. This changes some exported strings, including negative numbers. Keep original files for exact source values. See [security](../SECURITY.md#m03-review).

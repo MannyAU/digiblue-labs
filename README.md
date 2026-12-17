@@ -27,7 +27,17 @@ See the [M01 report](docs/milestones/M01.md) for limits and verification.
 | `/network/dns` | Enter `example.com`, choose A, AAAA, CNAME, MX, NS or TXT and select **Look up** to query Google Public DNS over HTTPS. |
 | `/network/ip` | Try `192.0.2.1` for local classification or `1.1.1.1` to ask RIPEstat for an announced prefix and network identifiers. |
 
-Subnet maths stays in your browser. External lookups share the submitted query and your IP address with the named provider. Only enter public examples. See the [M02 report](docs/milestones/M02.md) for networking concepts, the [service inventory](docs/SERVICES.md) for provider terms and the [roadmap](ROADMAP.md) for the remaining 14 applications.
+Subnet maths stays in your browser. External lookups share the submitted query and your IP address with the named provider. Only enter public examples. See the [M02 report](docs/milestones/M02.md) for networking concepts, the [service inventory](docs/SERVICES.md) for provider terms and the [roadmap](ROADMAP.md) for the remaining 13 applications.
+
+## M03 · CSV Comparison Tool
+
+Open `/csv` and select **Try sample data**. The fictional [original](src/csv/samples/original.csv) and [updated](src/csv/samples/updated.csv) stock lists match on SKU. Expect one addition, one removal, two modified rows and two unchanged rows. Download the examples from the tool to try the file pickers yourself.
+
+1. Choose or drop one original CSV and one updated CSV. Both need the same header names in any order.
+2. Pick a column with unique, non-blank values in both files. Select **Compare files**. Values are compared as exact text, so `001` and `1` are distinct identifiers.
+3. Filter the changed rows by type. **Export all changes** downloads `differences.csv` with one row per affected identifier and paired before and after values for every other column, across all filters and pages.
+
+Use comma-separated UTF-8 files with 2–50 columns, up to 10,000 data rows and 2 MiB each. Processing stays in your browser. The export prefixes possible spreadsheet formulas with an apostrophe. Import columns as text and keep downloaded files private. See the [M03 report](docs/milestones/M03.md) for limits and verification.
 
 ## Run locally
 

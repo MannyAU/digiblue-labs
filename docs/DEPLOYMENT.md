@@ -12,6 +12,8 @@ For M01, review the pull request and its CI, then check the host’s build for t
 
 For M02, keep the existing Git deployment and `public/_headers`. No bindings or secrets are needed. On the Workers preview and again after merging, refresh `/network/subnet`, `/network/dns` and `/network/ip`. Verify that `192.168.1.42/26` gives network `192.168.1.0` and broadcast `192.168.1.63`. Confirm that typing and looking up `192.0.2.1` produce no provider request. Submit `example.com` (A) and `1.1.1.1` separately, checking for records and a routing prefix. Answers can change. Verify CSP and CORS in the browser. Automated browser tests intercept both providers with synthetic data.
 
+For M03, use the existing Workers static build. No environment variables, bindings, header or billing changes are needed. On the preview and again after merging, launch the tool from the catalogue and refresh `/csv`. Choose **Try sample data**, confirm four changed records and two unchanged, filter to Modified and export. The download should contain a header and all four affected rows. Reset, select both fictional files and compare by SKU. Confirm that changing files clears results and that no CSV content leaves the browser. Record main CI, Workers Builds and live browser results separately.
+
 Run [the local checks](../README.md#verify-changes) after `npm ci`. Review `npm audit`, `git status --short --ignored` and the complete `dist/` tree. The output should contain the public SPA, header configuration, SVGs, fonts, notices and hashed assets only. Verify no environment data, tokens, private code, personal details, local paths or unintended files will be published. A dry run does not publish anything.
 
 ## 2. Publish the repository when ready

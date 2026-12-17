@@ -1,6 +1,6 @@
 # Service inventory
 
-M02 inventory as of 16 December 2026. Activation means connected to this project. M02 adds two on-demand, browser-direct public APIs. No account or billing setup was needed. Future rows describe planning constraints only. Recheck official limits, terms and pricing when the relevant milestone starts.
+M03 inventory as of 17 December 2026. Activation means connected to this project. M03 adds no external service. The two M02 providers remain limited to their own lookup forms. No account or billing setup was needed. Future rows describe planning constraints only. Recheck official limits, terms and pricing when the relevant milestone starts.
 
 | Provider or tool | Purpose | Configuration and cost considerations | Project state |
 | --- | --- | --- | --- |
@@ -8,8 +8,8 @@ M02 inventory as of 16 December 2026. Activation means connected to this project
 | GitHub | Public source, issues, milestones, releases and pull requests | Account, CLI authentication, public-safe author identity and repository permissions | [Public repository](https://github.com/MannyAU/digiblue-labs) connected |
 | GitHub Actions and Dependabot | Verification and dependency updates | Use standard Linux runners for the public repository. Private use has separate allowances | M00 CI passed. The [npm update run](https://github.com/MannyAU/digiblue-labs/actions/runs/49713337560) reported a TypeScript peer dependency conflict |
 | Cloudflare hosting | Serve Vite output | Workers static assets configured in Git. Branch builds use Wrangler previews. Confirm account settings before manual deployment | Workers Builds connected to GitHub. Plan unverified |
-| Cloudflare DNS and TLS | Serve labs.thedigiblue.com | Existing domain renewal costs are separate | Public HTTPS verified through M01 |
-| Cloudflare Insights | Optional browser analytics | Review analytics settings separately before changing the same-origin policy | Injected script was blocked by CSP on M00 and M01 |
+| Cloudflare DNS and TLS | Serve labs.thedigiblue.com | Existing domain renewal costs are separate | Public HTTPS verified through M02 |
+| Cloudflare Insights | Optional browser analytics | Review analytics settings separately before changing the same-origin policy | Injected script was blocked by CSP on M00 through M02 |
 | [Google Public DNS](https://developers.google.com/speed/public-dns/docs/doh/json), M02 | DNS over HTTPS | One domain and record type, subject to resolver limits. No key | Browser lookup tested |
 | [RIPEstat Prefix Overview](https://stat.ripe.net/docs/data-api/api-endpoints/prefix-overview.html), M02 | Routing details for one public IPv4 address | No key for low-volume non-commercial use. See conditions below | Browser lookup tested |
 | Cloudflare D1, M05 | SQL inventory | Binding, migrations, isolation and read/write limits. Check free allowance | Inactive |
@@ -22,7 +22,7 @@ M02 inventory as of 16 December 2026. Activation means connected to this project
 | Sentry or alternative, M12 | Optional telemetry | Scrubbing, consent, retention, sampling and quota review | Unselected |
 | GitHub API, M15 | Public metadata | Cache and rate-limit requests. Keep any token server-side | Inactive |
 
-M03, M13, M14 and M16 have no new hosted provider selected. No future credentials or registrations are required for M02.
+M03 uses the browser File API and local Blob downloads. Its two fictional CSVs ship with the app. There is no upload endpoint, database, third-party parser, additional registration or paid activation. M13, M14 and M16 have no new hosted provider selected.
 
 ## M02 provider limits
 

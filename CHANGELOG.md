@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### M03 — CSV Comparison Tool · 17 December 2026
+
+- Added local CSV comparison by unique identifier, including changed-field detail, filters, pagination and paired before and after CSV exports.
+- Added fictional stationery data, input validation, spreadsheet formula precautions and tests for privacy, responsive layouts and real downloads.
+- Updated catalogue links and documentation. Recorded M02 production verification separately.
+
 ### M02 — Network Toolkit · 16 December 2026
 
 - Added a local IPv4 calculator with mask conversion, a 32-bit diagram, usable ranges and explicit /31 and /32 handling.

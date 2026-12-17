@@ -10,6 +10,7 @@ Visitor → Workers static assets → index.html → React Router
                                                ├─ /projects/:slug     project overview
                                                ├─ /tools/:tool        developer utilities
                                                ├─ /network/:tool      network utilities
+                                               ├─ /csv                CSV comparison
                                                └─ *                   recovery page
 ```
 
@@ -32,3 +33,9 @@ GitHub Actions builds and checks static files with Wrangler and Playwright. The 
 `src/toolkit/ToolkitLayout.tsx` shares the project header, route navigation, keyed workbench and copy controls between M01 and M02. `src/network/NetworkToolkit.tsx` owns the subnet and lookup forms. It renders results from `ipv4.ts` immediately. The input never becomes a catalogue query or a route parameter.
 
 Only submitting a lookup calls `lookups.ts`. The DNS form validates a name and record type. The IP form checks a local range table before considering a request. For public queries the browser fetches JSON directly from the appropriate [provider](SERVICES.md). A new edit or route change aborts the current operation and discards late replies. The calculator, catalogue and M01 work independently of either provider.
+
+## M03 · CSV Comparison Tool
+
+`src/csv/CsvComparison.tsx` reads one browser File per input. Each picker has its own revision counter so a late read cannot overwrite newer input after replacement or reset. Vite bundles the fictional CSVs as strings. Both example and user files pass through the same parser and comparison functions in `src/csv/csv.ts`.
+
+The parser tracks whether a field is quoted, closed or unquoted. Two Maps index rows by the selected key, with values aligned to the original column order. A comparison visits the original records first and appends newly added identifiers in updated file order. Each changed row retains both available versions. The interface shows 20 rows at a time. The exporter uses the entire set of changes. A temporary Blob URL supplies the download and is revoked afterwards. No file service, server code or persistence is involved.
