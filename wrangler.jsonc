@@ -2,9 +2,18 @@
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "digiblue-labs",
   "compatibility_date": "2026-12-01",
-  "previews": {},
+  "main": "src/api/worker.ts",
+  "ratelimits": [
+    { "name": "PRODUCTS_LIMIT", "namespace_id": "4137041", "simple": { "limit": 90, "period": 60 } }
+  ],
+  "previews": {
+    "ratelimits": [
+      { "name": "PRODUCTS_LIMIT", "namespace_id": "4137042", "simple": { "limit": 90, "period": 60 } }
+    ]
+  },
   "assets": {
     "directory": "./dist",
+    "run_worker_first": ["/api", "/api/*"],
     "not_found_handling": "single-page-application"
   }
 }

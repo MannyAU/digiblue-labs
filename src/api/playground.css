@@ -1,0 +1,101 @@
+.api-page .tool-title { flex-wrap: wrap; margin-bottom: 22px; }
+.api-info, .api-heading, .api-heading a, .api-info button, .api-methods button, .api-path, .api-pager, .api-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.api-info { color: var(--copy); font-size: .9rem; flex-wrap: wrap; gap: 9px; }
+.api-info strong { color: var(--fg); font-weight: 570; }
+.api-info > svg { color: var(--orange); }
+.api-info button { color: var(--primary); margin-left: auto; font-weight: 550; min-height: 34px; }
+.api-methods { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin: 20px 0; }
+.api-methods button {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 14px 6px;
+  justify-content: center;
+  color: var(--copy);
+  font-size: .9rem;
+  font-weight: 540;
+}
+.api-methods button:hover { border-color: var(--quiet); }
+.api-methods button[aria-pressed=true] { background: var(--active); border-color: var(--primary); color: var(--fg); }
+.verb {
+  font: 500 .78rem/1.4 Plex, monospace;
+  padding: 3px 6px;
+  border-radius: 5px;
+  color: var(--green);
+  background: color-mix(in srgb, currentColor 12%, transparent);
+}
+.verb[data-method=POST] { color: var(--blue); }
+.verb[data-method=PATCH] { color: var(--orange); }
+.verb[data-method=DELETE] { color: var(--pink); }
+.api-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
+.api-columns .workbench { padding: 22px 24px; }
+.api-heading { justify-content: space-between; min-height: 32px; flex-wrap: wrap; margin-bottom: 18px; }
+.api-heading h2 { font-size: 1.22rem; }
+.api-heading a, .api-pager button { font-size: .85rem; color: var(--primary); font-weight: 540; }
+.api-heading a:hover, .api-info button:hover, .api-pager button:enabled:hover { text-decoration: underline; }
+.api-path {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  padding: 12px;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.api-path code, .api-location code { font: 500 .875rem/1.55 Plex, monospace; overflow-wrap: anywhere; }
+.api-request .tool-hint { font-size: .91rem; }
+.api-request .tool-controls { margin: 20px 0 0; gap: 16px; }
+.api-request .tool-controls label { flex: 1 1 100px; }
+.api-request .button { width: 100%; justify-content: center; min-height: 44px; }
+.api-body { margin-top: 20px; }
+.api-body textarea { height: 166px; }
+.api-response { scroll-margin-top: 18px; }
+.api-wait {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  text-align: center;
+  background: var(--bg);
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  padding: 28px 18px;
+  min-height: 279px;
+  color: var(--copy);
+}
+.api-wait svg { color: var(--primary); }
+.api-wait strong { margin-block: 15px 6px; color: var(--fg); font-weight: 560; }
+.api-wait p { font-size: .9rem; max-width: 300px; line-height: 1.6; }
+.api-status { font: 500 .86rem/1.5 Plex, monospace; color: var(--green); flex-wrap: wrap; }
+.api-status[data-ok=false] { color: var(--orange); }
+.api-status small { font-size: .78rem; color: var(--copy); }
+.api-output pre { height: auto; max-height: 410px; }
+.api-pager { margin-top: 15px; justify-content: space-between; color: var(--copy); font-size: .83rem; text-align: center; }
+.api-pager button { min-height: 36px; gap: 2px; }
+.api-location { margin-top: 16px; color: var(--copy); font-size: .875rem; }
+.api-location code { color: var(--fg); margin-left: 5px; }
+.api-guide { padding: 16px 22px; margin-top: 20px; font-size: .91rem; }
+.api-guide summary { cursor: pointer; font-weight: 560; }
+.api-guide p { margin-top: 12px; line-height: 1.65; color: var(--copy); }
+@media (max-width: 1110px) {
+  .api-methods button { flex-direction: column; }
+}
+@media (max-width: 800px) {
+  .api-columns { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .api-info { display: grid; grid-template-columns: auto 1fr; align-items: start; gap: 4px 8px; }
+  .api-info button { grid-column: 2; margin-left: 0; justify-self: start; }
+  .api-wait { min-height: 190px; }
+}
+@media (max-width: 640px) {
+  .api-page .tool-title { margin-bottom: 16px; }
+  .api-methods { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; margin: 12px 0; }
+  .api-methods button { grid-column: span 2; font-size: .79rem; padding: 9px 3px; gap: 4px; }
+  .api-methods button:nth-child(-n+2) { grid-column: span 3; flex-direction: row; flex-wrap: wrap; }
+  .api-columns .workbench, .api-guide { padding: 16px 14px; }
+  .api-heading { margin-bottom: 12px; }
+  .api-info, .api-path code, .api-location code { font-size: .81rem; }
+  .api-pager, .api-pager button { font-size: .78rem; }
+  .api-pager { gap: 3px; }
+}
