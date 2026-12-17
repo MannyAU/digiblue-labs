@@ -2,7 +2,7 @@
 
 Edit [src/projects.ts](../src/projects.ts). `foundation` describes M00. `projects` holds the applications in milestone order. `roadmap` combines both lists. The UI uses these same objects throughout.
 
-M01 is the first native application. Its card launches `/tools/json` and links to the public main repository and `/projects/developer-toolkit` notes. The M02 Networking card launches `/network/subnet` and links to `/projects/network-toolkit` and the same repository. Both toolkits read their title, icon, colour and project slug from the registry. M03 uses the Data Analytics category, `/csv` for the application and `/projects/csv-comparison-tool` for its engineering notes. It shares the main source repository. The detail page omits a redundant self-link. Available describes the running build. Use [project status](../PROJECT_STATUS.md) to check what has reached the public site.
+M01 is the first native application. Its card launches `/tools/json` and links to the public main repository and `/projects/developer-toolkit` notes. The M02 Networking card launches `/network/subnet` and links to `/projects/network-toolkit` and the same repository. Both toolkits read their title, icon, colour and project slug from the registry. M03 uses the Data Analytics category, `/csv` for the application and `/projects/csv-comparison-tool` for its engineering notes. It shares the main source repository. M04 uses the Backend category and launches `/playground`. Project notes are at `/projects/rest-api-playground` and the playground links to `/openapi.json`. The detail page omits a redundant self-link. Available describes the running build. Use [project status](../PROJECT_STATUS.md) to check what has reached the public site.
 
 | Field | Meaning |
 | --- | --- |

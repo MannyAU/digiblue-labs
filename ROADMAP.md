@@ -105,6 +105,8 @@ Process files locally in the browser wherever possible.
 
 **Main repository** — `digiblue-labs`
 
+Implemented on the M04 branch at `/playground`. See the [REST API Playground report](docs/milestones/M04.md), [OpenAPI document](public/openapi.json) and [deployment status](PROJECT_STATUS.md).
+
 Primary technology — Cloudflare Workers, REST APIs and OpenAPI.
 
 Implement a small fictional products API demonstrating the following.

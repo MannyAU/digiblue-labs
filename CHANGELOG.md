@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### M04 — REST API Playground · 17 December 2026
+
+- Added a Cloudflare Worker with paginated product reads, creation, partial updates, deletion, JSON errors, input limits and rate limiting.
+- Added an interactive request and response view, temporary per-page data, a reset action, OpenAPI 3.1.1 documentation and desktop and mobile tests.
+- Kept normal page navigation on the static app. The preceding handover records M03 production checks.
+
 ### M03 — CSV Comparison Tool · 17 December 2026
 
 - Added local CSV comparison by unique identifier, including changed-field detail, filters, pagination and paired before and after CSV exports.

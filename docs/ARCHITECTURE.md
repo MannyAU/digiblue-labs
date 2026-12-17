@@ -1,9 +1,10 @@
 # Architecture
 
-TheDigiBlue Labs is a static single-page application. Vite compiles React and TypeScript and processes Tailwind CSS. The production output in `dist/` includes the HTML shell, hashed JS and CSS, local fonts, licence notices, original SVGs and a Workers header file.
+TheDigiBlue Labs serves a static single-page application alongside a products API on Cloudflare Workers. Vite compiles React and TypeScript and processes Tailwind CSS. The production output in `dist/` includes the HTML shell, hashed JS and CSS, local fonts, licence notices, original SVGs and a Workers header file.
 
 ```text
-Visitor → Workers static assets → index.html → React Router
+Visitor → /api and /api/* → Worker → JSON or HTTP 204
+        → Workers static assets → index.html → React Router
                                                ├─ /                   catalogue
                                                ├─ /roadmap            M00–M16
                                                ├─ /about              platform context
@@ -11,6 +12,7 @@ Visitor → Workers static assets → index.html → React Router
                                                ├─ /tools/:tool        developer utilities
                                                ├─ /network/:tool      network utilities
                                                ├─ /csv                CSV comparison
+                                               ├─ /playground         REST API Playground
                                                └─ *                   recovery page
 ```
 
@@ -26,7 +28,7 @@ A direct browser navigation to a client route uses [Workers SPA routing](https:/
 
 `conversions.ts` handles JSON validation and whitespace, URL components, UTF-8 Base64, random identifiers and date conversions. `match.ts` defines the matcher. Vite bundles `regex.worker.ts` as a separate same-origin file. Each test runs in a fresh browser worker. A one-second timer, edits and navigation terminate it. No user data goes to a Cloudflare Worker.
 
-GitHub Actions builds and checks static files with Wrangler and Playwright. The owner connected Git to the site separately. There is no Labs server script, hosted API, secret binding, database or runtime dependency on GitHub. See [decisions](DECISIONS.md), [deployment](DEPLOYMENT.md) and [security](../SECURITY.md).
+GitHub Actions checks static files and the Worker with Wrangler and Playwright. The owner connected Git to the site separately. The API has no database, secret binding or runtime dependency on GitHub. See [decisions](DECISIONS.md), [deployment](DEPLOYMENT.md) and [security](../SECURITY.md).
 
 ## M02 · Network Toolkit
 
@@ -39,3 +41,11 @@ Only submitting a lookup calls `lookups.ts`. The DNS form validates a name and r
 `src/csv/CsvComparison.tsx` reads one browser File per input. Each picker has its own revision counter so a late read cannot overwrite newer input after replacement or reset. Vite bundles the fictional CSVs as strings. Both example and user files pass through the same parser and comparison functions in `src/csv/csv.ts`.
 
 The parser tracks whether a field is quoted, closed or unquoted. Two Maps index rows by the selected key, with values aligned to the original column order. A comparison visits the original records first and appends newly added identifiers in updated file order. Each changed row retains both available versions. The interface shows 20 rows at a time. The exporter uses the entire set of changes. A temporary Blob URL supplies the download and is revoked afterwards. No file service, server code or persistence is involved.
+
+## M04 · REST API Playground
+
+`wrangler.jsonc` routes `/api` and `/api/*` to `src/api/worker.ts` before static asset handling. A direct visit to an API path receives an API response even with a browser navigation header. Other page routes retain SPA navigation. The Worker never performs an outgoing fetch. `public/openapi.json` ships as a static asset.
+
+`src/api/Playground.tsx` constructs one of five requests. A successful write returns a bounded copy of the fictional collection as Base64 UTF-8 JSON in `X-Demo-State`. The page keeps it in React state and attaches it to the next request. The Worker validates it afresh and operates on a request-local copy. A request without that header starts from six products. Each tab can change its own copy. No shared mutable product array, cookie, database or cleanup job is required.
+
+Vite development uses a local middleware adapter for the same fetch handler. Wrangler and the connected Cloudflare build bundle the Worker separately from the browser assets. The rate limit is the only Worker binding.
