@@ -7,6 +7,7 @@ import {
 } from 'lucide-react'
 import { convertText, formatJson, generateIds, parseTimestamp, parseUtc, type Codec, type Unit } from './conversions'
 import type { testPattern } from './match'
+import { JsonText } from './JsonText'
 import { CopyButton, Feedback, ToolkitLayout } from './ToolkitLayout'
 
 const tools = [
@@ -45,16 +46,6 @@ function Editor({ value, change, label = 'Input', placeholder, example }: {
         autoCapitalize="off" autoCorrect="off" onChange={event => change(event.target.value)} />
     </div>
   )
-}
-
-function JsonText({ value }: { value: string }) {
-  if (value.length > 12_000) return value
-  const parts = value.split(/("(?:[^"\\]|\\.)*"|-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?|true|false|null)/g)
-  return parts.map((token, index) => {
-    if (index % 2 === 0) return token
-    const type = token[0] !== '"' ? 'literal' : parts[index + 1]?.startsWith(':') ? 'key' : 'string'
-    return <span key={index} className={'json-' + type}>{token}</span>
-  })
 }
 
 function Output({ value, label = 'Output', json, placeholder = 'Your result will appear here.' }: {

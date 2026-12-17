@@ -118,10 +118,19 @@ export const projects: Project[] = [
   },
   {
     id: 'rest', slug: 'rest-api-playground', name: 'REST API Playground',
-    milestone: 4, category: 'Backend', status: 'Planned', icon: Boxes, accent: 'orange',
+    milestone: 4, category: 'Backend', status: 'Available', icon: Boxes, accent: 'orange',
     description: 'Send requests to a sample products API and inspect response codes and data.',
     technologies: ['Cloudflare Workers', 'OpenAPI'],
-    learningObjectives: ['Validate REST requests', 'Handle pagination and errors', 'Describe endpoints with OpenAPI'],
+    applicationUrl: '/playground', repositoryUrl: source, documentationUrl: '/projects/rest-api-playground',
+    learningObjectives: ['Validate REST requests', 'Handle pagination and errors', 'Describe endpoints with OpenAPI', 'Create, read, update and delete fictional products'],
+    notes: {
+      howItWorks: 'Choose an operation and send a request. GET lists or reads products, POST creates one, PATCH updates fields and DELETE removes a product. Inspect the JSON, HTTP status and elapsed time, then try invalid input.',
+      architecture: 'A Cloudflare Worker handles the products API on this site. The interface keeps the latest fictional collection in memory and returns it with subsequent requests. Resetting the sample, reloading or leaving clears the changes.',
+      decisions: 'A fixed API path and structured parameters keep requests on this site. Integer cents avoid rounding monetary amounts. The OpenAPI JSON linked in the playground documents request bodies, pagination, responses and the temporary state header.',
+      limitations: 'Use up to 12 products and 2 KiB of JSON per write. A page holds up to 10 products. The measured time includes the network round trip. This temporary demo has no authentication or durable storage.',
+      installation: 'With Node.js 24, run npm ci and npm run dev, then open /playground. Run npm run build followed by npm run preview to test the Worker locally with Wrangler.',
+      security: 'Only use fictional input. Requests send sample data to the Worker. It validates the body and client-supplied state on every relevant request. The state is encoded, provides no access rights and must never contain secrets. The Worker does not forward requests to other services.',
+    },
   },
   {
     id: 'inventory', slug: 'inventory-manager', name: 'Inventory Manager',

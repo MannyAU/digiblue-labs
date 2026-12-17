@@ -1,6 +1,6 @@
 # Architecture decisions
 
-Decisions 001–005 record M00. Decisions 006–008 record the deployment follow-up and M01 on 16 December 2026. Decisions 009–010 cover M02 and 011–012 cover M03.
+Decisions 001–005 record M00. Decisions 006–008 record the deployment follow-up and M01 on 16 December 2026. Decisions 009–010 cover M02 and 011–012 cover M03. Decisions 013–015 cover M04.
 
 ## 001 · Keep the shell static
 
@@ -49,3 +49,15 @@ Infer neither types nor row identity. Preserve zeros, punctuation, case and whit
 ## 012 · Export one record per affected identifier
 
 The UI focuses on edited fields. For the CSV, retain original and updated values for every non-key column so related fields remain together. Include every affected row even when filtering. Quote every cell and prefix possible formulas with an apostrophe. This changes some exported strings, including negative numbers. Keep original files for exact source values. See [security](../SECURITY.md#m03-review).
+
+## 013 · Add the Worker only where needed
+
+Use [Worker-first routing](https://developers.cloudflare.com/workers/static-assets/routing/worker-script/) for API paths. Keep the static shell, original browser routes and Vite output directory. Use the existing Wrangler toolchain for deployment. The installed Vite plugin candidate expected a separate Cloudflare config file, so development uses a small Vite adapter with the same TypeScript handler. No new project dependency remains.
+
+## 014 · Give each page a temporary collection
+
+The API accepts a bounded client snapshot so modifications are visible to subsequent requests from that page, even when different Worker instances handle them. The snapshot carries no authority. Any client can construct or replay its own fictional data. Reject invalid snapshots, never trust them for identity and never write them to shared storage. Cap products at 12 and encode prices as integer cents.
+
+## 015 · Use a fixed request builder
+
+Separate collection and item operations, build paths from validated numeric IDs, and keep the JSON editor limited to write requests. Expose errors and measured response times. A partial update uses PATCH. The delete operation returns 204 with no body. Document the interface in [OpenAPI 3.1.1](https://spec.openapis.org/oas/v3.1.1.html) and exercise it on the actual local Worker.

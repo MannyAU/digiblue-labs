@@ -83,7 +83,7 @@ Do not provide unrestricted network scanning, arbitrary server-side request forw
 
 **Main repository** — `digiblue-labs`
 
-Implemented in the main application at `/csv`. See the [CSV Comparison Tool report](docs/milestones/M03.md) and [deployment status](PROJECT_STATUS.md).
+The [live CSV tool](https://labs.thedigiblue.com/csv) was verified on 17 December 2026. See the [CSV Comparison Tool report](docs/milestones/M03.md) and [deployment status](PROJECT_STATUS.md).
 
 Primary technology — TypeScript, file processing and structured data transformation.
 
@@ -104,6 +104,8 @@ Process files locally in the browser wherever possible.
 ## M04 — REST API Playground
 
 **Main repository** — `digiblue-labs`
+
+Implemented on the M04 branch at `/playground`. See the [REST API Playground report](docs/milestones/M04.md), [OpenAPI document](public/openapi.json) and [deployment status](PROJECT_STATUS.md).
 
 Primary technology — Cloudflare Workers, REST APIs and OpenAPI.
 
