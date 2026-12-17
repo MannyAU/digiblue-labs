@@ -7,6 +7,7 @@
 - Added local CSV comparison by unique identifier, including changed-field detail, filters, pagination and paired before and after CSV exports.
 - Added fictional stationery data, input validation, spreadsheet formula precautions and tests for privacy, responsive layouts and real downloads.
 - Updated catalogue links and documentation. Recorded M02 production verification separately.
+- Verified all ten CSV browser checks against the production deployment of pull request #7.
 
 ### M02 — Network Toolkit · 16 December 2026
 
