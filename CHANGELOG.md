@@ -8,6 +8,7 @@
 - Added single DNS-over-HTTPS and IP routing lookups with provider disclosure, local special-use classification and cancellation on edits.
 - Shared navigation and copy controls between toolkits. Updated the catalogue, documentation, browser checks and unit tests.
 - Allowed connections to two specific provider paths in the static CSP. Existing script restrictions remain in place.
+- Verified M02 in production after merging pull request #5. All 10 Network Toolkit checks and both real provider lookups passed.
 
 ### M01 — Developer Toolkit · 16 December 2026
 
