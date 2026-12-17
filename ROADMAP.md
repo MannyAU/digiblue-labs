@@ -62,7 +62,7 @@ Demonstrate input validation, error handling and unit testing.
 
 **Main repository** — `digiblue-labs`
 
-Implemented on the M02 branch. See the [Network Toolkit report](docs/milestones/M02.md) and [deployment status](PROJECT_STATUS.md).
+The [live Network Toolkit](https://labs.thedigiblue.com/network/subnet) was verified on 16 December 2026. See the [Network Toolkit report](docs/milestones/M02.md) and [deployment status](PROJECT_STATUS.md).
 
 Primary technology — TypeScript, networking fundamentals and DNS.
 
@@ -82,6 +82,8 @@ Do not provide unrestricted network scanning, arbitrary server-side request forw
 ## M03 — CSV Comparison Tool
 
 **Main repository** — `digiblue-labs`
+
+Implemented in the main application at `/csv`. See the [CSV Comparison Tool report](docs/milestones/M03.md) and [deployment status](PROJECT_STATUS.md).
 
 Primary technology — TypeScript, file processing and structured data transformation.
 

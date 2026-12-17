@@ -102,10 +102,19 @@ export const projects: Project[] = [
   },
   {
     id: 'csv', slug: 'csv-comparison-tool', name: 'CSV Comparison Tool',
-    milestone: 3, category: 'Data Analytics', status: 'Planned', icon: FileSpreadsheet, accent: 'green',
+    milestone: 3, category: 'Data Analytics', status: 'Available', icon: FileSpreadsheet, accent: 'green',
     description: 'Find added, removed and modified rows in two CSV files and export the differences.',
     technologies: ['TypeScript', 'File API', 'CSV'],
-    learningObjectives: ['Parse local files', 'Match rows by a unique key', 'Export structured differences'],
+    applicationUrl: '/csv', repositoryUrl: source, documentationUrl: '/projects/csv-comparison-tool',
+    learningObjectives: ['Parse local CSV files with quoted fields', 'Match rows by a unique key', 'Export structured differences'],
+    notes: {
+      howItWorks: 'Choose an original and an updated file, then select a unique identifier such as SKU. A new identifier adds a row and a missing one removes it. Matching identifiers reveal individual field changes. Try the fictional stationery stock example to see all three cases.',
+      architecture: 'The browser decodes UTF-8 files and parses comma-separated records. TypeScript maps each identifier to a row, aligns columns by header name and compares text values. The result table displays 20 changed rows at a time.',
+      decisions: 'Exact text matching preserves leading zeros, case and whitespace. Row order does not matter. Blank or duplicate identifiers stop the comparison. The CSV export pairs original and updated values for every changed row, including rows outside the current filter.',
+      limitations: 'Use matching headers with 2 to 50 columns, up to 10,000 data rows and 2 MiB per file. Header names are trimmed. Changing an identifier counts as a removal and an addition. Excel workbooks and other delimiters are unsupported.',
+      installation: 'Use Node.js 24 and run npm ci followed by npm run dev in digiblue-labs. Open /csv. No additional service or account is required.',
+      security: 'Files stay in page memory until you reset or leave. Downloads remain on your device. Formula-like values receive a leading apostrophe in exports. Import untrusted CSV columns as text and check them before use.',
+    },
   },
   {
     id: 'rest', slug: 'rest-api-playground', name: 'REST API Playground',

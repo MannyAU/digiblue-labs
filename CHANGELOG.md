@@ -2,12 +2,19 @@
 
 ## Unreleased
 
+### M03 — CSV Comparison Tool · 17 December 2026
+
+- Added local CSV comparison by unique identifier, including changed-field detail, filters, pagination and paired before and after CSV exports.
+- Added fictional stationery data, input validation, spreadsheet formula precautions and tests for privacy, responsive layouts and real downloads.
+- Updated catalogue links and documentation. Recorded M02 production verification separately.
+
 ### M02 — Network Toolkit · 16 December 2026
 
 - Added a local IPv4 calculator with mask conversion, a 32-bit diagram, usable ranges and explicit /31 and /32 handling.
 - Added single DNS-over-HTTPS and IP routing lookups with provider disclosure, local special-use classification and cancellation on edits.
 - Shared navigation and copy controls between toolkits. Updated the catalogue, documentation, browser checks and unit tests.
 - Allowed connections to two specific provider paths in the static CSP. Existing script restrictions remain in place.
+- Verified M02 in production after merging pull request #5. All 10 Network Toolkit checks and both real provider lookups passed.
 
 ### M01 — Developer Toolkit · 16 December 2026
 
